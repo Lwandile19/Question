@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080609">
+  <meta name="description" content="Five neon roses, a little question, and heart-shaped fireworks. An interactive love confession.">
+  <title>Flirt Mode</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff397d' d='M16 28S2 20 2 11C2 3 12 1 16 8c4-7 14-5 14 3 0 9-14 17-14 17Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="bouquet.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main id="experience" aria-label="Flirt Mode" data-scene="intro">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="stage">
+      <div class="bouquet-placement">
+        <div class="bouquet-parallax">
+          <svg id="bouquet" viewBox="0 0 560 620" aria-label="Five neon roses" role="group">
+            <defs>
+              <linearGradient id="petal-ink" x1="0%" y1="8%" x2="80%" y2="95%">
+                <stop stop-color="#fff0f5"/><stop offset=".22" stop-color="#ff96bc"/>
+                <stop offset=".61" stop-color="#ff397d"/><stop offset="1" stop-color="#ff3065"/>
+              </linearGradient>
+              <linearGradient id="dark-ink" x1="5%" y1="10%" x2="85%" y2="95%">
+                <stop stop-color="#ffb0c9"/><stop offset=".25" stop-color="#ff5489"/>
+                <stop offset=".76" stop-color="#ff3065"/><stop offset="1" stop-color="#b1184c"/>
+              </linearGradient>
+              <linearGradient id="pale-ink" x1="0%" y1="0%" x2="75%" y2="100%">
+                <stop stop-color="#ffe1eb"/><stop offset=".35" stop-color="#ff96bc"/>
+                <stop offset="1" stop-color="#ff397d"/>
+              </linearGradient>
+              <radialGradient id="petal-wash" cx="45%" cy="30%" r="76%">
+                <stop stop-color="#a61c50" stop-opacity=".49"/><stop offset=".62" stop-color="#3b0921" stop-opacity=".8"/>
+                <stop offset="1" stop-color="#170811" stop-opacity=".94"/>
+              </radialGradient>
+              <linearGradient id="stem-ink" x1="0" y1="1" x2="0" y2="0">
+                <stop stop-color="#1b5439" stop-opacity=".12"/><stop offset=".17" stop-color="#358465"/>
+                <stop offset=".72" stop-color="#51bd85"/><stop offset="1" stop-color="#acf0b3"/>
+              </linearGradient>
+              <linearGradient id="leaf-wash" x1="0%" y1="100%" x2="82%" y2="5%">
+                <stop stop-color="#102c27" stop-opacity=".6"/><stop offset=".55" stop-color="#143d32" stop-opacity=".82"/>
+                <stop offset="1" stop-color="#408468" stop-opacity=".42"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+      <section class="intro" id="intro" aria-label="An opening message" inert>
+        <h1>Flowers You Love</h1>
+        <p>Made just for you.</p>
+        <button class="open-heart" id="open-heart" type="button" aria-label="Tap the heart">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40C20 36 5 28 5 17.3 5 7.3 17 4 24 13c7-9 19-5.7 19 4.3C43 28 28 36 24 40Z"/></svg>
+        </button>
+        <span class="tap-label" aria-hidden="true">Tap the heart.</span>
+      </section>
+      <section class="question" id="question" aria-label="A little question" hidden>
+        <p class="question-lead" id="question-lead" aria-hidden="true"></p>
+        <h2 id="question-title" aria-hidden="true"></h2>
+        <button class="yes" id="yes" type="button" hidden>Yes ♡</button>
+      </section>
+      <section class="ending" id="ending" aria-label="It's a date" hidden>
+        <h2>It's a date!! ♡</h2>
+        <p>See you Monday, 7 December 2026.</p>
+      </section>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </div>
+    <div id="hearts" role="group" aria-label="Floating hearts"></div>
+    <div class="utilities" aria-label="Playback controls">
+      <button id="replay" type="button" title="Replay (R)" aria-label="Replay">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.7 6.2M4 4v7h7"/></svg>
+      </button>
+      <button id="fullscreen" type="button" title="Fullscreen (F)" aria-label="Fullscreen" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+      </button>
+      <button id="record" type="button" title="Recording mode (H)" aria-label="Recording mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+      </button>
+    </div>
+    <button class="restore" id="restore" type="button" hidden>Show playback controls</button>
+  </main>
+</body>
+</html>
